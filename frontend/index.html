@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080b16" />
+    <title>Smart Student Insights | AI Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+
+  <body>
+    <div class="app">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-icon">✦</div>
+          <div>
+            <h2>Smart<span>Insights</span></h2>
+            <small>AI LEARNING PLATFORM</small>
+          </div>
+        </div>
+
+        <div class="nav-label">MENU</div>
+
+        <nav class="navigation">
+          <a href="#dashboard" class="nav-link active">
+            <span>▦</span> Overview
+          </a>
+
+          <a href="#prediction" class="nav-link">
+            <span>✧</span> AI Prediction
+          </a>
+
+          <a href="#analytics" class="nav-link"> <span>▥</span> Analytics </a>
+
+          <a href="#history" class="nav-link">
+            <span>◷</span> Prediction History
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="ai-status">
+            <span class="status-dot"></span>
+            <div>
+              <strong>AI Engine</strong>
+              <small>Ready to analyze</small>
+            </div>
+          </div>
+
+          <p>SMART INSIGHTS v1.0</p>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="main-content" id="dashboard">
+        <!-- HEADER -->
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">YOUR LEARNING SPACE</p>
+            <h1>Dashboard <span class="wave">✦</span></h1>
+            <p class="subtitle">Monitor your academic performance with AI.</p>
+          </div>
+
+          <div class="topbar-right">
+            <div class="live-indicator">
+              <span class="status-dot"></span>
+              System Online
+            </div>
+            <div class="avatar">S</div>
+          </div>
+        </header>
+
+        <!-- HERO -->
+        <section class="hero">
+          <div class="hero-content">
+            <div class="hero-tag">✧ AI POWERED STUDENT ANALYTICS</div>
+
+            <h2>
+              Turn your marks into<br />
+              <span>meaningful insights.</span>
+            </h2>
+
+            <p>
+              Understand your academic performance and discover what your AI
+              model predicts.
+            </p>
+
+            <a href="#prediction" class="hero-button">
+              Explore AI Prediction <span>→</span>
+            </a>
+          </div>
+
+          <div class="hero-decoration">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="hero-symbol">✦</div>
+          </div>
+        </section>
+
+        <!-- PERFORMANCE OVERVIEW -->
+        <section class="section-heading">
+          <div>
+            <p class="eyebrow">PERFORMANCE OVERVIEW</p>
+            <h2>Your academic snapshot</h2>
+          </div>
+
+          <span class="section-note"> Updated after each prediction </span>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-icon blue">▤</span>
+              <span class="stat-label">SUBJECTS</span>
+            </div>
+            <h3>03</h3>
+            <p>Subjects being analyzed</p>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-icon purple">✧</span>
+              <span class="stat-label">AI PREDICTION</span>
+            </div>
+            <h3 id="predictionStat">--</h3>
+            <p>Latest model prediction</p>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-icon cyan">◈</span>
+              <span class="stat-label">AVERAGE MARKS</span>
+            </div>
+            <h3 id="averageStat">--</h3>
+            <p>Average across subjects</p>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span class="stat-icon green">✓</span>
+              <span class="stat-label">API STATUS</span>
+            </div>
+            <h3 id="apiStat">Ready</h3>
+            <p id="apiDescription">Waiting for a request</p>
+          </div>
+        </section>
+
+        <!-- PREDICTION SECTION -->
+        <section class="main-grid" id="prediction">
+          <!-- INPUT FORM -->
+          <div class="panel prediction-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">MACHINE LEARNING</p>
+                <h2>Predict your performance</h2>
+              </div>
+              <span class="panel-icon">✧</span>
+            </div>
+
+            <p class="panel-description">
+              Enter your marks. Our trained model will analyze your academic
+              performance.
+            </p>
+
+            <form id="predictionForm">
+              <div class="input-group">
+                <label for="python">Python</label>
+
+                <div class="input-wrapper">
+                  <span class="input-icon">Py</span>
+
+                  <input
+                    type="number"
+                    id="python"
+                    min="0"
+                    max="100"
+                    placeholder="Enter marks (0–100)"
+                    required
+                  />
+
+                  <span class="input-unit">/ 100</span>
+                </div>
+              </div>
+
+              <div class="input-group">
+                <label for="maths">Mathematics</label>
+
+                <div class="input-wrapper">
+                  <span class="input-icon">∑</span>
+
+                  <input
+                    type="number"
+                    id="maths"
+                    min="0"
+                    max="100"
+                    placeholder="Enter marks (0–100)"
+                    required
+                  />
+
+                  <span class="input-unit">/ 100</span>
+                </div>
+              </div>
+
+              <div class="input-group">
+                <label for="ai">Artificial Intelligence</label>
+
+                <div class="input-wrapper">
+                  <span class="input-icon">AI</span>
+
+                  <input
+                    type="number"
+                    id="ai"
+                    min="0"
+                    max="100"
+                    placeholder="Enter marks (0–100)"
+                    required
+                  />
+
+                  <span class="input-unit">/ 100</span>
+                </div>
+              </div>
+
+              <button type="submit" id="predictButton" class="predict-button">
+                <span>✧</span>
+                Analyze My Performance
+                <span>→</span>
+              </button>
+
+              <p id="message" class="message" aria-live="polite">
+                <span class="status-dot"></span>
+                Ready for analysis
+              </p>
+            </form>
+          </div>
+
+          <!-- RESULT PANEL -->
+          <div class="panel result-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">MODEL OUTPUT</p>
+                <h2>Prediction results</h2>
+              </div>
+
+              <span class="result-badge">AI OUTPUT</span>
+            </div>
+
+            <div class="result-visual">
+              <div class="result-glow">✧</div>
+            </div>
+
+            <h3 id="resultTitle">Awaiting prediction</h3>
+
+            <p id="resultDescription">
+              Your prediction will appear here after submitting your marks.
+            </p>
+
+            <div id="resultDetails" class="result-details">
+              <div class="empty-state">No prediction generated yet.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ANALYTICS -->
+        <section class="panel analytics-panel" id="analytics">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">VISUAL ANALYTICS</p>
+              <h2>Subject performance</h2>
+            </div>
+
+            <span class="chart-label">MARKS / 100</span>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="marksChart"></canvas>
+          </div>
+        </section>
+
+        <!-- PREDICTION HISTORY -->
+        <section class="panel analytics-panel" id="history">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">SAVED RECORDS</p>
+              <h2>Prediction History</h2>
+              <p class="panel-description">
+                View your previous predictions saved in the database.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              id="refreshHistoryButton"
+              class="predict-button"
+            >
+              ↻ Refresh
+            </button>
+          </div>
+
+          <p id="historyCount" class="chart-label">Loading records...</p>
+
+          <div style="overflow-x: auto">
+            <table
+              style="width: 100%; border-collapse: collapse; text-align: left"
+            >
+              <thead>
+                <tr>
+                  <th style="padding: 14px">Python</th>
+                  <th style="padding: 14px">Maths</th>
+                  <th style="padding: 14px">AI</th>
+                  <th style="padding: 14px">Average</th>
+                  <th style="padding: 14px">Prediction</th>
+                  <th style="padding: 14px">Date</th>
+                </tr>
+              </thead>
+
+              <tbody id="historyTableBody">
+                <tr>
+                  <td colspan="6" style="padding: 18px">
+                    Loading prediction history...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+          <div class="footer-brand">✦ SmartInsights</div>
+          <p>Powered by Python · FastAPI · Machine Learning</p>
+          <span>© 2026 Smart Student Insights</span>
+        </footer>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
